@@ -50,7 +50,7 @@ export function SiteNav({
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-cream/85 backdrop-blur-md">
-      <div className="wrap flex h-[74px] items-center justify-between">
+      <div className="wrap flex h-[74px] items-center justify-between gap-8">
         <a href={homeHref} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <BrandMark className="h-[22px] w-[22px] shrink-0" />
           <span className="font-display text-[17px] font-extrabold tracking-[0.14em] text-navy">
@@ -58,8 +58,8 @@ export function SiteNav({
           </span>
         </a>
 
-        <div className="hidden items-center gap-6 md:flex lg:gap-9">
-          <nav className="flex items-center gap-5 lg:gap-7">
+        <div className="hidden items-center gap-6 md:flex">
+          <nav className="flex items-center gap-4 lg:gap-6">
             {nav.links.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
