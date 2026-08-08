@@ -58,8 +58,8 @@ export function SiteNav({
           </span>
         </a>
 
-        <div className="hidden items-center gap-10 md:flex">
-          <nav className="flex items-center gap-8">
+        <div className="hidden items-center gap-6 md:flex lg:gap-9">
+          <nav className="flex items-center gap-5 lg:gap-7">
             {nav.links.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
@@ -67,7 +67,7 @@ export function SiteNav({
                   key={link.href}
                   href={linkHref(link.href)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`border-b-2 pb-0.5 text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap border-b-2 pb-0.5 text-sm font-medium transition-colors ${
                     isActive
                       ? "border-teal text-navy"
                       : "border-transparent text-ink-soft hover:text-ink"
@@ -79,18 +79,18 @@ export function SiteNav({
             })}
             <a
               href={`/${lang}/news`}
-              className="border-b-2 border-transparent pb-0.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+              className="whitespace-nowrap border-b-2 border-transparent pb-0.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
             >
               {nav.newsLabel}
             </a>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a
               href={`/${otherLang}`}
               hrefLang={otherLang}
               aria-label={otherLang === "en" ? "Switch to English" : "Passer en français"}
-              className="rounded px-2 py-2 text-sm font-semibold text-ink-soft transition-colors hover:text-navy"
+              className="whitespace-nowrap rounded px-2 py-2 text-sm font-semibold text-ink-soft transition-colors hover:text-navy"
             >
               {nav.langLabel}
             </a>
