@@ -92,6 +92,7 @@ export type PageContent = {
   };
   footer: { tagline: string; brandNote: string; legalSummary: string; legalBody: string };
   notFound: { title: string; body: string; cta: string };
+  error: { eyebrow: string; title: string; body: string; ctaRetry: string; ctaHome: string };
 };
 
 const solutionsFr: Solution[] = [
@@ -588,6 +589,13 @@ export const content: Record<Locale, PageContent> = {
       body: "La page que vous cherchez n'existe pas ou a été déplacée.",
       cta: "Retour à l'accueil",
     },
+    error: {
+      eyebrow: "Incident technique",
+      title: "Cette page n'a pas pu s'afficher.",
+      body: "Un incident technique est survenu de notre côté. Vous pouvez réessayer, ou revenir à l'accueil.",
+      ctaRetry: "Réessayer",
+      ctaHome: "Retour à l'accueil",
+    },
   },
   en: {
     meta: {
@@ -727,6 +735,13 @@ export const content: Record<Locale, PageContent> = {
       title: "Page not found",
       body: "The page you're looking for doesn't exist or has been moved.",
       cta: "Go home",
+    },
+    error: {
+      eyebrow: "Technical issue",
+      title: "This page couldn't load.",
+      body: "Something went wrong on our end. You can try again, or head back home.",
+      ctaRetry: "Try again",
+      ctaHome: "Go home",
     },
   },
 };

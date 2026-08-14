@@ -1,28 +1,60 @@
-export function renderErrorPage(): string {
+// Rendered by server.ts when SSR itself has crashed catastrophically — before
+// React has mounted, so it cannot use src/lib/content.ts. Copy and styling
+// are kept in sync with Yakini's brand voice and palette (see src/styles.css)
+// by hand, since this is the one surface that must work with zero dependencies.
+const COPY = {
+  fr: {
+    title: "Cette page n'a pas pu s'afficher.",
+    body: "Un incident technique est survenu de notre côté. Vous pouvez réessayer, ou revenir à l'accueil.",
+    retry: "Réessayer",
+    home: "Retour à l'accueil",
+    homeHref: "/fr",
+  },
+  en: {
+    title: "This page couldn't load.",
+    body: "Something went wrong on our end. You can try again, or head back home.",
+    retry: "Try again",
+    home: "Go home",
+    homeHref: "/en",
+  },
+} as const;
+
+// The request hasn't reached the router yet, so locale is read directly off
+// the URL path rather than the app's usual $lang param.
+export function renderErrorPage(requestUrl?: string): string {
+  const lang = requestUrl?.includes("/en") ? "en" : "fr";
+  const t = COPY[lang];
+
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>${t.title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
-      .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-      a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      :root { --navy: #10233f; --cream: #f7f4ee; --ink-soft: #5b6472; --bronze: #a9762f; --line: rgba(16,35,63,0.12); }
+      body { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; background: var(--cream); color: var(--navy); display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+      .card { max-width: 26rem; width: 100%; text-align: center; padding: 2rem; }
+      .eyebrow { display: block; font-weight: 600; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); margin-bottom: 0.75rem; }
+      h1 { font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 1.4rem; margin: 0 0 0.6rem; }
+      p { color: var(--ink-soft); line-height: 1.55; margin: 0 0 1.75rem; }
+      .actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+      a, button { padding: 0.7rem 1.3rem; border-radius: 4px; font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
+      .primary { background: var(--navy); color: #fff; }
+      .secondary { background: transparent; color: var(--navy); border-color: var(--line); }
     </style>
   </head>
   <body>
     <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <span class="eyebrow">Yakini</span>
+      <h1>${t.title}</h1>
+      <p>${t.body}</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="secondary" onclick="location.reload()">${t.retry}</button>
+        <a class="primary" href="${t.homeHref}">${t.home}</a>
       </div>
     </div>
   </body>
