@@ -13,12 +13,15 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { content, DEFAULT_LOCALE, type Locale } from "@/lib/content";
 
-// Both fallback components can render above the /$lang boundary (e.g. a bare
-// unknown path), so the locale is read defensively from the URL rather than
-// assumed — falling back to the site's default language.
+// Both fallback components can render for a path that matched no route at
+// all (e.g. /en/some-typo'd-page) — in that case nothing in the route tree
+// matched, so useParams has no $lang to read. The raw pathname from router
+// state is available regardless of match status, so read the locale there.
 function useFallbackLocale(): Locale {
-  const params = useParams({ strict: false }) as { lang?: string };
-  return params.lang === "en" ? "en" : DEFAULT_LOCALE;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return pathname === "/en" || pathname.startsWith("/en/")
+    ? "en"
+    : DEFAULT_LOCALE;
 }
 
 function NotFoundComponent() {
