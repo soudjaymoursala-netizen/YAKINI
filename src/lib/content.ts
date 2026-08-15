@@ -73,6 +73,8 @@ export type PageContent = {
     certDoneItems: string[];
     certRoadmapTitle: string;
     certRoadmapItems: string[];
+    soloNote: string;
+    ctaLabel: string;
   };
   secteurs: {
     eyebrow: string;
@@ -539,6 +541,8 @@ export const content: Record<Locale, PageContent> = {
       certDoneItems: ["Certification Lean Management", "Analyse de données & Power BI", "Pratique des environnements réglementés (CQV/CSV)"],
       certRoadmapTitle: "Feuille de route",
       certRoadmapItems: ["ISO 9001 Lead Auditor", "ISO 19011 Auditeur", "Lean Six Sigma Green Belt"],
+      soloNote: "Travailler avec Yakini, c'est échanger directement avec la personne qui conduit le diagnostic, conçoit la solution et en reste responsable après la livraison — pas une équipe diluée entre plusieurs consultants juniors.",
+      ctaLabel: "Échanger avec Moursala",
     },
     secteurs: {
       eyebrow: "Secteurs concernés",
@@ -686,6 +690,8 @@ export const content: Record<Locale, PageContent> = {
       certDoneItems: ["Lean Management certification", "Data analysis & Power BI", "Practical experience in regulated environments (CQV/CSV)"],
       certRoadmapTitle: "Development roadmap",
       certRoadmapItems: ["ISO 9001 Lead Auditor", "ISO 19011 Auditor", "Lean Six Sigma Green Belt"],
+      soloNote: "Working with Yakini means dealing directly with the person who runs the diagnostic, designs the solution, and stays accountable for it after delivery — not a team diluted across several junior consultants.",
+      ctaLabel: "Talk to Moursala",
     },
     secteurs: {
       eyebrow: "Sectors we serve",

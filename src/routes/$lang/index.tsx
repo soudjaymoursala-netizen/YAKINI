@@ -304,6 +304,16 @@ function Home() {
                 <CertList title={c.expertise.certDoneTitle} items={c.expertise.certDoneItems} done />
                 <CertList title={c.expertise.certRoadmapTitle} items={c.expertise.certRoadmapItems} />
               </div>
+
+              <div className="mt-10 max-w-[62ch] border-t border-line-on-navy pt-8">
+                <p className="text-[15px] leading-relaxed text-on-navy-soft">{c.expertise.soloNote}</p>
+                <a
+                  href="#contact"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-bronze-soft transition-colors hover:text-white"
+                >
+                  {c.expertise.ctaLabel} →
+                </a>
+              </div>
             </div>
           </div>
         </section>
