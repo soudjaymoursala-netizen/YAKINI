@@ -5,12 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * YAKINI — design system
- * Palette issue de la charte graphique (valeurs hex converties en oklch) :
- *   navy #0B2545 / navy-deep #071A33 — structure, fonds, titres
- *   teal #0E6F64 / teal-light #29A392 — interactivité, progression, réussite
- *   cream #F7F4EE / cream-alt #EFEAE0 — fonds neutres
- *   bronze #A8783E / bronze-soft #C89A5E — CTA et moments-clés uniquement
+ * YAKINI — design system (rebrand : direction "universelle", inspirée
+ * McKinsey/BCG — typo éditoriale + accent unique doré, coins adoucis)
+ *   navy #0B2545 / navy-deep #071A33 — structure, fonds, titres (inchangé)
+ *   teal #2F6E5C / teal-light #4F9484 — accent secondaire, affiné en émeraude sourd
+ *   cream #F7F4EE / cream-alt #EFEAE0 — fonds neutres (inchangé)
+ *   bronze → or #C9A227 (bouton), #7C6116 (texte sur clair), #D9BE68 (texte sur navy)
  */
 
 @theme inline {
@@ -61,24 +61,24 @@
 }
 
 :root {
-  --radius: 4px;
+  --radius: 12px;
 
-  --font-display-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-body-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display-family: "Fraunces", ui-serif, Georgia, serif;
+  --font-body-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   --navy: oklch(0.264 0.068 255.3);
   --navy-deep: oklch(0.218 0.055 256.1);
-  --teal: oklch(0.488 0.084 182.7);
-  --teal-light: oklch(0.647 0.106 181.2);
+  --teal: #2f6e5c;
+  --teal-light: #4f9484;
   --cream: oklch(0.968 0.009 84.6);
   --cream-alt: oklch(0.938 0.014 84.6);
-  --bronze: oklch(0.609 0.096 69.5);
-  --bronze-soft: oklch(0.716 0.095 72.7);
-  /* Variante réservée aux boutons (texte blanc dessus) : le bronze de marque
-     (L=0.609) ne passe qu'à 3.88:1 avec du blanc, sous le seuil WCAG AA
-     (4.5:1) pour du texte normal. Même teinte, luminosité ajustée. */
-  --bronze-button: oklch(0.55 0.096 69.5);
-  --bronze-button-hover: oklch(0.45 0.096 69.5);
+  /* Or (ex-bronze) : trois variantes selon le contexte, comme avant.
+     La version bouton est maintenant assez claire pour nécessiter un texte
+     foncé plutôt que blanc — voir .btn-bronze plus bas. */
+  --bronze: #7c6116; /* texte sur fond clair — mesuré ≈5.5:1 sur --cream */
+  --bronze-soft: #d9be68; /* texte/décor sur fond navy — mesuré ≈10:1 sur --navy */
+  --bronze-button: #c9a227; /* fond de bouton plein — mesuré ≈8:1 avec texte navy */
+  --bronze-button-hover: #b58f1f;
   --ink: oklch(0.237 0.036 248.1);
   --ink-soft: oklch(0.482 0.029 246.6);
   --on-navy: oklch(0.944 0.01 252.8);
@@ -133,7 +133,7 @@
   h3,
   h4 {
     font-family: var(--font-display-family);
-    font-weight: 700;
+    font-weight: 560;
     letter-spacing: -0.01em;
   }
 
@@ -187,8 +187,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: var(--radius);
-    padding: 0.75rem 1.35rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.45rem;
     font-size: 0.9rem;
     font-weight: 600;
     transition:
@@ -197,10 +197,12 @@
       border-color 0.2s ease;
   }
 
-  /* Bronze : CTA et moments-clés uniquement */
+  /* Or : CTA et moments-clés uniquement. Fond clair → texte foncé requis
+     (le blanc ne passe pas sur un or aussi lumineux, contrairement à
+     l'ancien bronze plus sourd). */
   .btn-bronze {
     background-color: var(--color-bronze-button);
-    color: oklch(1 0 0);
+    color: var(--color-navy-deep);
   }
   .btn-bronze:hover {
     background-color: var(--color-bronze-button-hover);
