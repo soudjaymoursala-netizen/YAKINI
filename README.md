@@ -2,6 +2,11 @@
 
 Site vitrine de Yakini — conseil, transformation digitale & IA aux Comores.
 
+**En ligne :** [yakini.soudjaymoursala.workers.dev](https://yakini.soudjaymoursala.workers.dev) —
+URL provisoire (Cloudflare Workers), en attendant la connexion d'un nom de domaine
+personnalisé. Utilisée telle quelle dans `public/sitemap.xml` et `public/robots.txt` ;
+à remplacer aux deux endroits (ainsi qu'ici) le jour où le domaine définitif est actif.
+
 ## Développement local
 
 Prérequis : Node.js.
