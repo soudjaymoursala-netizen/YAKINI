@@ -33,13 +33,13 @@ export function renderErrorPage(requestUrl?: string): string {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Archivo:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@340&family=Archivo:wght@400;500;600&display=swap" />
     <style>
-      :root { --navy: #10233f; --cream: #f7f4ee; --ink-soft: #5b6472; --bronze: #7c6116; --line: rgba(16,35,63,0.12); }
+      :root { --navy: #0c2b15; --cream: #ffffff; --ink-soft: #5b6165; --bronze: #3d7a2e; --line: rgba(33,36,39,0.12); }
       body { font-family: "Archivo", ui-sans-serif, system-ui, sans-serif; background: var(--cream); color: var(--navy); display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
       .card { max-width: 26rem; width: 100%; text-align: center; padding: 2rem; }
-      .eyebrow { display: block; font-weight: 600; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); margin-bottom: 0.75rem; }
-      h1 { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 560; letter-spacing: -0.01em; font-size: 1.4rem; margin: 0 0 0.6rem; }
+      .eyebrow { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze); margin-bottom: 0.75rem; }
+      h1 { font-family: "Source Serif 4", "Palatino Linotype", Georgia, serif; font-weight: 340; letter-spacing: -0.01em; font-size: 1.4rem; margin: 0 0 0.6rem; }
       p { color: var(--ink-soft); line-height: 1.55; margin: 0 0 1.75rem; }
       .actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.7rem 1.3rem; border-radius: 999px; font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; border: 1px solid transparent; }

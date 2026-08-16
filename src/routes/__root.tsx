@@ -89,7 +89,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Yakini" },
-      { name: "theme-color", content: "#0B2545" },
+      { name: "theme-color", content: "#0C2B15" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -101,7 +101,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,440;0,9..144,560;0,9..144,680;1,9..144,440&family=Archivo:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,340;0,500;0,600;1,340;1,400&family=Archivo:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

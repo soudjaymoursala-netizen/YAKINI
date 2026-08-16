@@ -5,12 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * YAKINI — design system (rebrand : direction "universelle", inspirée
- * McKinsey/BCG — typo éditoriale + accent unique doré, coins adoucis)
- *   navy #0B2545 / navy-deep #071A33 — structure, fonds, titres (inchangé)
- *   teal #2F6E5C / teal-light #4F9484 — accent secondaire, affiné en émeraude sourd
- *   cream #F7F4EE / cream-alt #EFEAE0 — fonds neutres (inchangé)
- *   bronze → or #C9A227 (bouton), #7C6116 (texte sur clair), #D9BE68 (texte sur navy)
+ * YAKINI — design system (rebrand : inspiration BCG, extraite en direct
+ * de bcg.com le 16/08/2026 — police, poids, couleurs mesurés via
+ * getComputedStyle, puis adaptés à l'identité Yakini)
+ *   navy #0C2B15 / navy-deep #081C0E — vert forêt profond (headlines, fonds structurants)
+ *   teal #2F6E5C / teal-light #4F9484 — accent secondaire (sauge, inchangé)
+ *   cream #FFFFFF / cream-alt #F5F7F4 — blanc dominant, alternance à peine teintée
+ *   bronze → vert lime #96F878 (bouton, valeur BCG exacte), #3D7A2E (texte sur clair),
+ *     #B8F0A0 (texte sur navy)
+ *   Titres en serif léger (poids 340, contre 700 avant) — registre "clarté
+ *   stratégique" plutôt que "impact" appuyé.
  */
 
 @theme inline {
@@ -61,30 +65,39 @@
 }
 
 :root {
-  --radius: 12px;
+  --radius: 15px;
 
-  --font-display-family: "Fraunces", ui-serif, Georgia, serif;
+  /* Courbes premium : expo-out pour les entrées (fluide, sans rebond),
+     easing plus vif pour les micro-interactions au survol. */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Serif léger + grotesque neutre — même esprit que
+     henderson-bcg-serif/-sans (polices propriétaires BCG, non disponibles) :
+     Source Serif 4 est le remplacement Google Fonts le plus proche du
+     fallback réel de BCG (Palatino/Garamond/Georgia). */
+  --font-display-family: "Source Serif 4", "Palatino Linotype", Palatino, Georgia, serif;
   --font-body-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
-  --navy: oklch(0.264 0.068 255.3);
-  --navy-deep: oklch(0.218 0.055 256.1);
+  --navy: #0c2b15;
+  --navy-deep: #081c0e;
   --teal: #2f6e5c;
   --teal-light: #4f9484;
-  --cream: oklch(0.968 0.009 84.6);
-  --cream-alt: oklch(0.938 0.014 84.6);
-  /* Or (ex-bronze) : trois variantes selon le contexte, comme avant.
-     La version bouton est maintenant assez claire pour nécessiter un texte
-     foncé plutôt que blanc — voir .btn-bronze plus bas. */
-  --bronze: #7c6116; /* texte sur fond clair — mesuré ≈5.5:1 sur --cream */
-  --bronze-soft: #d9be68; /* texte/décor sur fond navy — mesuré ≈10:1 sur --navy */
-  --bronze-button: #c9a227; /* fond de bouton plein — mesuré ≈8:1 avec texte navy */
-  --bronze-button-hover: #b58f1f;
-  --ink: oklch(0.237 0.036 248.1);
-  --ink-soft: oklch(0.482 0.029 246.6);
-  --on-navy: oklch(0.944 0.01 252.8);
-  --on-navy-soft: oklch(0.776 0.028 249.9);
-  --line: oklch(0.237 0.036 248.1 / 10%);
-  --line-on-navy: oklch(0.944 0.01 252.8 / 14%);
+  --cream: #ffffff;
+  --cream-alt: #f5f7f4;
+  /* Vert lime (ex-bronze) : trois variantes selon le contexte, comme avant.
+     Bouton = valeur BCG mesurée telle quelle (rgb(150,248,120)) ; les deux
+     autres sont assombries pour le contraste texte (AA, mesuré à la main). */
+  --bronze: #3d7a2e; /* texte sur fond clair — ≈5.2:1 sur --cream */
+  --bronze-soft: #b8f0a0; /* texte/décor sur fond navy — ≈11.7:1 sur --navy */
+  --bronze-button: #96f878; /* fond de bouton plein — ≈11.7:1 avec texte navy */
+  --bronze-button-hover: #7fe85e;
+  --ink: #212427; /* charcoal neutre, mesuré sur bcg.com (rgb(33,36,39)) */
+  --ink-soft: #5b6165;
+  --on-navy: #f3f7f2;
+  --on-navy-soft: #a9c2ac;
+  --line: rgb(33 36 39 / 10%);
+  --line-on-navy: rgb(184 240 160 / 16%);
 
   --background: var(--cream);
   --foreground: var(--ink);
@@ -133,7 +146,7 @@
   h3,
   h4 {
     font-family: var(--font-display-family);
-    font-weight: 560;
+    font-weight: 340;
     letter-spacing: -0.01em;
   }
 
@@ -171,9 +184,9 @@
   .eyebrow {
     display: block;
     font-family: var(--font-body-family);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 12.5px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-navy);
   }
@@ -192,9 +205,18 @@
     font-size: 0.9rem;
     font-weight: 600;
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+      background-color 0.2s var(--ease-snap),
+      color 0.2s var(--ease-snap),
+      border-color 0.2s var(--ease-snap),
+      transform 0.35s var(--ease-premium),
+      box-shadow 0.35s var(--ease-premium);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0);
+    transition-duration: 0.1s;
   }
 
   /* Or : CTA et moments-clés uniquement. Fond clair → texte foncé requis
@@ -206,6 +228,7 @@
   }
   .btn-bronze:hover {
     background-color: var(--color-bronze-button-hover);
+    box-shadow: 0 14px 28px -12px rgb(150 248 120 / 45%);
   }
 
   .btn-navy {
@@ -214,6 +237,7 @@
   }
   .btn-navy:hover {
     background-color: var(--color-navy-deep);
+    box-shadow: 0 14px 28px -12px rgb(12 43 21 / 40%);
   }
 
   .btn-ghost {
@@ -229,21 +253,148 @@
     background-color: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
+    transition:
+      transform 0.35s var(--ease-premium),
+      box-shadow 0.35s var(--ease-premium),
+      border-color 0.35s var(--ease-premium);
+  }
+  .surface:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-bronze-soft);
+    box-shadow: 0 20px 32px -20px rgb(12 43 21 / 30%);
+  }
+
+  /* Soulignement qui se dessine au survol — liens de texte isolés
+     (CTA en fin de section, liens d'ancrage), pas la nav principale
+     qui a déjà son propre indicateur d'état actif. */
+  .u-line {
+    position: relative;
+    text-decoration: none;
+  }
+  .u-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transition: right 0.35s var(--ease-premium);
+  }
+  .u-line:hover::after {
+    right: 0;
+  }
+
+  /* Cascade : appliquer .stagger à un conteneur .reveal fait entrer ses
+     enfants directs en cascade plutôt qu'en bloc. Le conteneur lui-même
+     ne se cache plus (opacity:1 forcé) — seuls les enfants animent,
+     déclenchés par la classe .in déjà posée par useReveal(). */
+  .reveal.stagger {
+    opacity: 1;
+    transform: none;
+  }
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s var(--ease-premium),
+      transform 0.7s var(--ease-premium);
+  }
+  .reveal.in.stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+  .stagger > *:nth-child(1) {
+    transition-delay: 0ms;
+  }
+  .stagger > *:nth-child(2) {
+    transition-delay: 90ms;
+  }
+  .stagger > *:nth-child(3) {
+    transition-delay: 180ms;
+  }
+  .stagger > *:nth-child(4) {
+    transition-delay: 270ms;
+  }
+  .stagger > *:nth-child(5) {
+    transition-delay: 360ms;
+  }
+  .stagger > *:nth-child(6) {
+    transition-delay: 450ms;
+  }
+  .stagger > *:nth-child(7) {
+    transition-delay: 540ms;
   }
 
   .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
+      opacity 0.7s var(--ease-premium),
+      transform 0.7s var(--ease-premium);
   }
   .reveal.in {
     opacity: 1;
     transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .reveal,
+    .stagger > * {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0ms !important;
+    }
+    .btn:hover,
+    .surface:hover {
+      transform: none;
+    }
+  }
+}
+
+@layer utilities {
+  /* Schéma du hero : chaque trait se dessine, le point d'arrivée apparaît
+     ensuite. pathLength="1" sur le <path> normalise sa longueur, donc
+     stroke-dasharray/-offset valent toujours 1 quelle que soit la courbe. */
+  @keyframes draw-in {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .draw-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-in 1s var(--ease-premium) forwards;
+  }
+  .draw-path.d1 {
+    animation-delay: 0.15s;
+  }
+  .draw-path.d2 {
+    animation-delay: 0.35s;
+  }
+  .draw-path.d3 {
+    animation-delay: 0.65s;
+  }
+  .draw-dot {
+    transform-origin: center;
+    opacity: 0;
+    animation: pop-in 0.4s var(--ease-premium) forwards;
+    animation-delay: 0.95s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .draw-path,
+    .draw-dot {
+      animation: none;
+      stroke-dashoffset: 0;
       opacity: 1;
       transform: none;
     }

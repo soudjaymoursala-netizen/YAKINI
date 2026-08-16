@@ -10,7 +10,7 @@ export function SolutionCard({
   labels: { pourQui: string; actions: string; livrables: string; premium: string };
 }) {
   return (
-    <details className="surface group overflow-hidden">
+    <details className="surface group smooth overflow-hidden">
       <summary className="flex cursor-pointer list-none items-baseline gap-4 px-5 py-5 transition-colors hover:bg-cream-alt sm:px-7">
         <span
           className={`font-display text-sm font-bold ${solution.premium ? "text-teal" : "text-bronze"}`}
@@ -38,7 +38,7 @@ export function SolutionCard({
         </span>
       </summary>
 
-      <div className="border-t border-line px-5 py-6 sm:px-7">
+      <div className="smooth-content border-t border-line px-5 py-6 sm:px-7">
         <p className="max-w-[70ch] text-[15px] text-ink-soft">{solution.objectif}</p>
         <div className="mt-6 grid gap-7 sm:grid-cols-3">
           <DetailList title={labels.pourQui} items={solution.pourQui} />

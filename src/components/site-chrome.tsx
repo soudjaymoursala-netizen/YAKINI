@@ -223,3 +223,86 @@ export function useReveal() {
     return () => io.disconnect();
   }, []);
 }
+
+/**
+ * Ouverture/fermeture fluide des <details class="smooth"> (accordéon
+ * solutions, FAQ) — le comportement natif est instantané (aucune
+ * transition possible sur la hauteur d'un <details>). On anime la
+ * hauteur du contenu via la Web Animations API tout en gardant la
+ * sémantique native (accessible sans JS, dégrade proprement).
+ * Technique standard, cf. https://css-tricks.com/how-to-animate-the-details-element/
+ */
+export function useSmoothDetails() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const allDetails = Array.from(document.querySelectorAll<HTMLDetailsElement>("details.smooth"));
+    const teardowns: Array<() => void> = [];
+
+    allDetails.forEach((details) => {
+      const content = details.querySelector<HTMLElement>(":scope > .smooth-content");
+      const summary = details.querySelector<HTMLElement>(":scope > summary");
+      if (!content || !summary) return;
+
+      let animation: Animation | null = null;
+      let isClosing = false;
+      let isExpanding = false;
+
+      function onClick(event: Event) {
+        event.preventDefault();
+        details.style.overflow = "hidden";
+        if (isClosing || !details.open) {
+          expand();
+        } else if (isExpanding || details.open) {
+          shrink();
+        }
+      }
+
+      function shrink() {
+        isClosing = true;
+        const startHeight = `${details.offsetHeight}px`;
+        const endHeight = `${summary!.offsetHeight}px`;
+        animation?.cancel();
+        animation = details.animate(
+          { height: [startHeight, endHeight] },
+          { duration: 300, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+        );
+        animation.onfinish = () => onAnimationFinish(false);
+        animation.oncancel = () => (isClosing = false);
+      }
+
+      function expand() {
+        details.style.height = `${details.offsetHeight}px`;
+        details.open = true;
+        window.requestAnimationFrame(() => grow());
+      }
+
+      function grow() {
+        isExpanding = true;
+        const startHeight = `${details.offsetHeight}px`;
+        const endHeight = `${summary!.offsetHeight + content!.offsetHeight}px`;
+        animation?.cancel();
+        animation = details.animate(
+          { height: [startHeight, endHeight] },
+          { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+        );
+        animation.onfinish = () => onAnimationFinish(true);
+        animation.oncancel = () => (isExpanding = false);
+      }
+
+      function onAnimationFinish(open: boolean) {
+        details.open = open;
+        animation = null;
+        isClosing = false;
+        isExpanding = false;
+        details.style.height = "";
+        details.style.overflow = "";
+      }
+
+      summary.addEventListener("click", onClick);
+      teardowns.push(() => summary.removeEventListener("click", onClick));
+    });
+
+    return () => teardowns.forEach((fn) => fn());
+  }, []);
+}

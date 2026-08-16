@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { SiteNav, SiteFooter, useReveal } from "@/components/site-chrome";
+import { SiteNav, SiteFooter, useReveal, useSmoothDetails } from "@/components/site-chrome";
 import { SolutionCard } from "@/components/solutions";
 import { content, LOCALES, type Locale } from "@/lib/content";
 
@@ -68,6 +68,7 @@ export const Route = createFileRoute("/$lang/")({
 
 function Home() {
   useReveal();
+  useSmoothDetails();
   const { lang } = Route.useParams();
   const c = content[lang];
 
@@ -100,7 +101,7 @@ function Home() {
                 </a>
                 <a
                   href="#solutions"
-                  className="text-sm font-medium text-on-navy-soft transition-colors hover:text-bronze-soft"
+                  className="u-line text-sm font-medium text-on-navy-soft transition-colors hover:text-bronze-soft"
                 >
                   {c.hero.ctaSecondary}
                 </a>
@@ -109,10 +110,28 @@ function Home() {
 
             <figure className="mx-auto w-full max-w-[420px]">
               <svg viewBox="0 0 300 260" fill="none" aria-hidden="true" className="w-full">
-                <path d="M40 20 C 90 70, 120 100, 150 130" stroke="white" strokeWidth="1.5" />
-                <path d="M260 20 C 210 70, 180 100, 150 130" stroke="#C89A5E" strokeWidth="1.5" />
-                <path d="M150 130 L150 235" stroke="#C89A5E" strokeWidth="1.5" />
-                <circle cx="150" cy="235" r="4.5" fill="#C89A5E" />
+                <path
+                  className="draw-path d1"
+                  pathLength="1"
+                  d="M40 20 C 90 70, 120 100, 150 130"
+                  stroke="white"
+                  strokeWidth="1.5"
+                />
+                <path
+                  className="draw-path d2"
+                  pathLength="1"
+                  d="M260 20 C 210 70, 180 100, 150 130"
+                  stroke="var(--color-bronze-soft)"
+                  strokeWidth="1.5"
+                />
+                <path
+                  className="draw-path d3"
+                  pathLength="1"
+                  d="M150 130 L150 235"
+                  stroke="var(--color-bronze-soft)"
+                  strokeWidth="1.5"
+                />
+                <circle className="draw-dot" cx="150" cy="235" r="4.5" fill="var(--color-bronze-soft)" />
               </svg>
               <figcaption className="mt-4 text-center text-[11.5px] font-medium uppercase tracking-[0.18em] text-on-navy-soft">
                 {c.hero.figcaption}
@@ -144,7 +163,7 @@ function Home() {
               <p className="mt-4 text-[16px] text-ink-soft">{c.secteurs.p}</p>
             </div>
 
-            <div className="reveal mt-10 grid gap-5 md:grid-cols-2">
+            <div className="reveal stagger mt-10 grid gap-5 md:grid-cols-2">
               <article className="surface p-7">
                 <span className="eyebrow">{c.secteurs.public.eyebrow}</span>
                 <h3 className="mt-3 text-[19px] text-navy">{c.secteurs.public.h3}</h3>
@@ -198,7 +217,7 @@ function Home() {
               {c.solutionsSection.hesitant}
             </p>
 
-            <div className="reveal mt-6 space-y-3">
+            <div className="reveal stagger mt-6 space-y-3">
               {c.solutions.map((s) => (
                 <SolutionCard key={s.id} solution={s} labels={c.solutionsSection.labels} />
               ))}
@@ -215,7 +234,7 @@ function Home() {
               <p className="mt-4 text-[16px] text-ink-soft">{c.difference.p}</p>
             </div>
 
-            <div className="reveal mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="reveal stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {c.difference.items.map((d) => (
                 <article key={d.t} className="surface p-6">
                   <h3 className="text-[17px] text-navy">{d.t}</h3>
@@ -309,7 +328,7 @@ function Home() {
                 <p className="text-[15px] leading-relaxed text-on-navy-soft">{c.expertise.soloNote}</p>
                 <a
                   href="#contact"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-bronze-soft transition-colors hover:text-white"
+                  className="u-line mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-bronze-soft transition-colors hover:text-white"
                 >
                   {c.expertise.ctaLabel} →
                 </a>
@@ -325,9 +344,9 @@ function Home() {
               <span className="eyebrow">{c.faq.eyebrow}</span>
               <h2 className="mt-3 text-[clamp(28px,3.8vw,44px)] tracking-[-0.015em] text-navy">{c.faq.h2}</h2>
             </div>
-            <div className="reveal mt-9 max-w-[95ch] divide-y divide-line border-y border-line">
+            <div className="reveal stagger mt-9 max-w-[95ch] divide-y divide-line border-y border-line">
               {c.faq.items.map((item) => (
-                <details key={item.q} className="group py-5">
+                <details key={item.q} className="smooth group py-5">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-[16.5px] font-bold text-navy transition-colors hover:text-teal">
                     {item.q}
                     <span
@@ -337,7 +356,9 @@ function Home() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 max-w-[85ch] text-[15px] text-ink-soft">{item.r}</p>
+                  <div className="smooth-content">
+                    <p className="mt-3 max-w-[85ch] text-[15px] text-ink-soft">{item.r}</p>
+                  </div>
                 </details>
               ))}
             </div>
