@@ -162,19 +162,27 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M4 3 L12 12 L12 21"
+        d="M4 3 C 7 6, 9 8, 12 10"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         className="text-navy"
       />
       <path
-        d="M20 3 L12 12"
+        d="M20 3 C 17 6, 15 8, 12 10"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         className="text-bronze"
       />
+      <path
+        d="M12 10 L12 18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        className="text-bronze"
+      />
+      <circle cx="12" cy="21" r="1.6" fill="currentColor" className="text-bronze" />
     </svg>
   );
 }
