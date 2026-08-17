@@ -13,8 +13,15 @@
  *   cream #FFFFFF / cream-alt #F5F7F4 — blanc dominant, alternance à peine teintée
  *   bronze → vert lime #96F878 (bouton, valeur BCG exacte), #3D7A2E (texte sur clair),
  *     #B8F0A0 (texte sur navy)
- *   Titres en serif léger (poids 340, contre 700 avant) — registre "clarté
- *   stratégique" plutôt que "impact" appuyé.
+ *
+ * Système à deux polices, aligné sur la vraie construction de BCG :
+ * leur logo "BCG" est en Henderson Sans (sans-serif géométrique),
+ * leurs titres éditoriaux en Henderson Serif — une police propriétaire
+ * bâtie sur la structure du Baskerville. Les deux étant indisponibles,
+ * on reprend leur vraie filiation plutôt que leur substitut :
+ *   --font-wordmark-family : Libre Franklin — réservé au nom "YAKINI." seul
+ *   --font-display-family  : Libre Baskerville — titres de section (héritière
+ *     directe du Baskerville, comme Henderson Serif)
  */
 
 @theme inline {
@@ -25,6 +32,7 @@
 
   --font-display: var(--font-display-family);
   --font-sans: var(--font-body-family);
+  --font-wordmark: var(--font-wordmark-family);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -72,11 +80,14 @@
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Serif léger + grotesque neutre — même esprit que
-     henderson-bcg-serif/-sans (polices propriétaires BCG, non disponibles) :
-     Source Serif 4 est le remplacement Google Fonts le plus proche du
-     fallback réel de BCG (Palatino/Garamond/Georgia). */
-  --font-display-family: "Source Serif 4", "Palatino Linotype", Palatino, Georgia, serif;
+  /* Libre Baskerville : révival libre du Baskerville, la même source
+     structurelle qu'Henderson Serif (BCG) — remplace Source Serif 4, qui
+     n'avait aucune filiation réelle avec la police de BCG. */
+  --font-display-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  /* Libre Franklin : réservé au nom "YAKINI." seul (nav, signatures) —
+     joue le même rôle que Henderson Sans pour le logo "BCG" : un
+     sans-serif géométrique séparé des titres éditoriaux. */
+  --font-wordmark-family: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
   --font-body-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   --navy: #0c2b15;
@@ -146,7 +157,9 @@
   h3,
   h4 {
     font-family: var(--font-display-family);
-    font-weight: 340;
+    /* Libre Baskerville n'existe qu'en 400/700 (pas d'axe variable) —
+       400 est sa graisse de titre naturelle, contre 340 pour Source Serif 4. */
+    font-weight: 400;
     letter-spacing: -0.01em;
   }
 

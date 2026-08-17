@@ -53,7 +53,7 @@ export function SiteNav({
       <div className="wrap flex h-[74px] items-center justify-between gap-8">
         <a href={homeHref} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <BrandMark className="h-[22px] w-[22px] shrink-0" />
-          <span className="font-display text-[17px] font-extrabold tracking-[0.14em] text-navy">
+          <span className="font-wordmark text-[17px] font-extrabold tracking-[0.14em] text-navy">
             YAKINI<span className="text-bronze">.</span>
           </span>
         </a>
